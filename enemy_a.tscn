@@ -1,0 +1,97 @@
+[gd_scene load_steps=11 format=3 uid="uid://d3xmqu2cn8rck"]
+
+[ext_resource type="Script" uid="uid://bckcs4n56wlh1" path="res://enemy_a.gd" id="1_50k7g"]
+[ext_resource type="Texture2D" uid="uid://7owv08jmf8kq" path="res://assets/textures/enemy_a_attack_rest.png" id="1_duvxt"]
+[ext_resource type="Texture2D" uid="uid://cw7d0kyfvgw0b" path="res://assets/textures/enemy_a_attack_b.png" id="2_50k7g"]
+[ext_resource type="Texture2D" uid="uid://d4cqsabg76dgr" path="res://assets/textures/enemy_a_attack_a.png" id="3_n4fg5"]
+
+[sub_resource type="Animation" id="Animation_ym7e5"]
+resource_name = "idle_a"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EnemyAAttackRest:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_duvxt")]
+}
+
+[sub_resource type="Animation" id="Animation_uqclg"]
+resource_name = "attack_A"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EnemyAAttackRest:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.466667, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_50k7g"), ExtResource("3_n4fg5"), ExtResource("2_50k7g")]
+}
+
+[sub_resource type="Animation" id="Animation_5ysu4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("EnemyAAttackRest:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_duvxt")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6mti6"]
+_data = {
+&"RESET": SubResource("Animation_5ysu4"),
+&"attack_A": SubResource("Animation_uqclg"),
+&"idle_a": SubResource("Animation_ym7e5")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5x1h"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tgbfk"]
+
+[node name="Enemy_a" type="Node2D" node_paths=PackedStringArray("animation_player")]
+script = ExtResource("1_50k7g")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="EnemyAAttackRest" type="Sprite2D" parent="."]
+texture = ExtResource("1_duvxt")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_6mti6")
+}
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_layer = 8
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+scale = Vector2(30, 30)
+shape = SubResource("RectangleShape2D_n5x1h")
+
+[node name="Area2D2" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2"]
+scale = Vector2(3, 3)
+shape = SubResource("CircleShape2D_tgbfk")
+debug_color = Color(0.899033, 0.313481, 0, 0.42)
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_activate_zone_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_activate_zone_body_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

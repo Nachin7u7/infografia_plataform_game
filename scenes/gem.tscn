@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://i5jrwosyshps"]
+
+[ext_resource type="Texture2D" uid="uid://wnv81dt40220" path="res://assets/textures/gem.png" id="1_5cxma"]
+[ext_resource type="Script" uid="uid://bw68p8n87cxbo" path="res://scenes/gem.gd" id="1_mpwtx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5cxma"]
+size = Vector2(49, 42)
+
+[node name="Gem" type="Area2D"]
+script = ExtResource("1_mpwtx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_5cxma")
+
+[node name="Gem" type="Sprite2D" parent="."]
+texture = ExtResource("1_5cxma")
